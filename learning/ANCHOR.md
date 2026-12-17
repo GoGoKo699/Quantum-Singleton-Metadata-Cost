@@ -45,3 +45,9 @@ Complete positivity and unitality of the adjoint give the effect inequalities. T
 Distinct Weyl errors have orthogonal normalized Choi vectors whenever the union of their supports lies within a maximally mixed physical marginal. For erasure fractions up to one third this controls all relevant full-support errors exactly. Above one third but still below one half, the same marginal geometry bounds their total squared overlap; the Gram-matrix estimate converts that overlap into an explicit correction to the trace budget. The finite bound and the high-weight cutoff that produces a sharp fidelity exponent are the project's research-level extension, not results claimed from the textbook.
 
 Continue to the [milestone map](MILESTONES.md), [formal model](../science/model.md) and [metadata converse](../science/metadata_converse.md).
+
+## Finite-qubit timing bridge
+
+The [five-qubit example](../science/five_qubit_flag_memory.md) reuses the same anchor, especially §§2.2–2.3 (channel adjoints and positive operator-valued measurements) and §3.2.1 (pure-target fidelity). Here the specific five-qubit stabilizer encoder allows projection onto the physical Pauli-error syndrome without loss for the averaged channel. For each syndrome, pull the four normalized logical Bell-state tests through the joint recovery to obtain four effects on the flag, whose sum is the identity. The best score is therefore a state discrimination problem on the one qubit rather than an assumption of a classical correction.
+
+The distinction is when those effects may be chosen. Before the syndrome, there must be one measurement and all later processing is classical; after the syndrome, different measurements may be used. The five-qubit finite model has a strict advantage for the retained flag. The large-alphabet asymptotic law above survives unchanged, and the global optimization over arbitrary retained-state encodings and unrestricted POVMs still has a certified gap.

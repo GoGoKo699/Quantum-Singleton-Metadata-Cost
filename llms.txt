@@ -10,6 +10,7 @@
 - [Metadata converse](science/metadata_converse.md): decoder effect, trace budget, Gram bound, weight cutoff.
 - [Optimal rates](science/optimal_rate.md): representative-pattern attainment, exact cost, sharp asymptotic exponent.
 - [CSS construction](science/css_construction.md): explicit Reed–Solomon code and syndrome decoder.
+- [Five-qubit flag memory](science/five_qubit_flag_memory.md): fixed-qubit finite example distinct from the large-alphabet asymptotic law. Early 41/80; retained binary global and fixed-decagon arbitrary-recovery optimum (47+9 sqrt(5))/128; unconditional retained global upper 17/32. The arbitrary-recovery optimum over all flag encodings remains open.
 - [Interpretation](science/interpretation.md): resource significance and open boundaries.
 - [Related work](references/RELATED_WORK.md): prior code geometry and monitor model; attribution.
 
@@ -25,3 +26,9 @@
 5. For n < 3t some cross-pattern Choi vectors overlap; the Gram estimate handles this explicitly.
 6. The sharp exponent uses q >= n, fixed t/n in (0, 1/2), and a fixed metadata rate below binary entropy.
 7. The exact conflict graph framework and QMDS geometry are inherited; the arbitrary quantum-flag quantitative converse and matching rate exponent are the central contribution.
+
+8. At the decagon encoding the effective optimal flag POVM has one grouped outcome for syndrome zero and two for each other syndrome. The unrestricted all-state numerical search is not a proof of global equality.
+
+## Sister repositories
+- [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression)
+- [Quantum-Delayed-Syndrome-Decoder](https://github.com/GoGoKo699/Quantum-Delayed-Syndrome-Decoder)

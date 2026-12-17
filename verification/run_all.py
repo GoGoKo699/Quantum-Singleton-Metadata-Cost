@@ -14,6 +14,8 @@ def main():
     if output != expected:
         raise AssertionError("Finite-field output differs from reference")
     print(output, end='')
+    for name in ('verify_singleton_sister.py', 'certify_binary_flag_optimum.py', 'verify_global_flag_bound.py'):
+        subprocess.run([sys.executable, str(ROOT/'verification'/name)], check=True)
     pages = sorted(ROOT.rglob('*.md')) + [ROOT/'llms.txt']
     count = 0
     for p in pages:
