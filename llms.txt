@@ -1,0 +1,27 @@
+# Quantum Singleton Metadata Cost
+
+> Universal quantitative fidelity converse for hidden uniform replacement locations at the exact quantum Singleton boundary. Quantum flags and classical tags have the same sharp asymptotic metadata law.
+
+## Scientific routes
+- [README](README.md): headline bounds, rate law, resources and scope.
+- [Science index](science/README.md): full reading order.
+- [Model and claims](science/model.md): exact promises, dimensions, channel, fidelity and formulas.
+- [Singleton geometry](science/singleton_geometry.md): entropy saturation, projector marginals and cross-mask Weyl overlaps.
+- [Metadata converse](science/metadata_converse.md): decoder effect, trace budget, Gram bound, weight cutoff.
+- [Optimal rates](science/optimal_rate.md): representative-pattern attainment, exact cost, sharp asymptotic exponent.
+- [CSS construction](science/css_construction.md): explicit Reed–Solomon code and syndrome decoder.
+- [Interpretation](science/interpretation.md): resource significance and open boundaries.
+- [Related work](references/RELATED_WORK.md): prior code geometry and monitor model; attribution.
+
+## Learning and reproduction
+- [Learning route](learning/README.md): selected anchor and 30-milestone map.
+- [Verification](verification/README.md): commands, examples and limitations.
+
+## Essential distinctions
+1. Replacement occurs in the ordinary data space: locations are known only to the monitor unless it reports them.
+2. Data encoding is exact Singleton-saturating for every known t-site erasure; limited-flag recovery can be imperfect.
+3. The virtual Weyl decomposition is used for analysis, not given to the monitor.
+4. Flag dimension is counted and all trials enter entanglement fidelity. No shared entanglement or postselection.
+5. For n < 3t some cross-pattern Choi vectors overlap; the Gram estimate handles this explicitly.
+6. The sharp exponent uses q >= n, fixed t/n in (0, 1/2), and a fixed metadata rate below binary entropy.
+7. The exact conflict graph framework and QMDS geometry are inherited; the arbitrary quantum-flag quantitative converse and matching rate exponent are the central contribution.
