@@ -22,7 +22,7 @@ This is the standard exact error-correction/decoupling criterion. It holds for e
 **Lemma 1.** Every marginal of $`\rho`$ on at most $`n-t`$ carriers is maximally mixed. Moreover, a subset $`U`$ of size $`u\gt n-t`$ has
 
 ```math
-\operatorname{Tr}\rho_U^2=q^{-(k+n-u)}.
+\mathrm{Tr}\rho_U^2=q^{-(k+n-u)}.
 ```
 
 **Proof.** Partition the carriers into disjoint $`A,B,C`$ of sizes $`t,t,k`$. Purity of $`|\Psi\rangle`$ and decoupling of $`A`$ give
@@ -48,7 +48,7 @@ For $`u\gt n-t`$, the complement $`U^c`$ has fewer than $`t`$ carriers and is de
 Combining both regimes gives the purity identity
 
 ```math
-\operatorname{Tr}\rho_U^2
+\mathrm{Tr}\rho_U^2
 =q^{-\min\{u,2(n-t)-u\}}.
 ```
 
@@ -68,7 +68,7 @@ For two labels $`P,Q`$ with support union $`U`$,
 
 ```math
 \langle\psi_P|\psi_Q\rangle
-=\operatorname{Tr}(\rho P^\dagger Q).
+=\mathrm{Tr}(\rho P^\dagger Q).
 ```
 
 By Lemma 1, if $`|U|\le n-t`$ and the labels are distinct, then $`P^\dagger Q`$ is a traceless nonidentity Weyl operator on $`U`$ and the inner product vanishes. In particular, all errors attached to any single $`t`$-set are mutually orthonormal. More strongly, when $`n\ge3t`$, all distinct labels of weight at most $`t`$ are globally orthonormal, even across different possible erasure sets.
@@ -87,8 +87,8 @@ Here a Pauli on a set may include identity factors. If $`u\le n-t`$, overlaps be
 **Proof.** Each error label on $`U`$ arises, up to phase, exactly $`q^{2h}`$ times as the product $`P^\dagger Q`$. On sites outside the intersection one of the factors is fixed; on each intersection site there are $`q^2`$ factorizations. Orthogonality of the Weyl basis gives
 
 ```math
-\sum_{W\text{ on }U}|\operatorname{Tr}(\rho_U W)|^2
-=q^u\operatorname{Tr}\rho_U^2.
+\sum_{W\text{ on }U}|\mathrm{Tr}(\rho_U W)|^2
+=q^u\mathrm{Tr}\rho_U^2.
 ```
 
 Multiplying by $`q^{2h}`$ and using the second regime of Lemma 1 gives $`q^{2h+u-(k+n-u)}=q^{2(3t-n)}`$. In the first regime the distinct-label orthogonality already proved applies. $`\square`$

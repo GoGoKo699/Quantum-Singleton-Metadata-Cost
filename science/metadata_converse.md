@@ -14,16 +14,16 @@ Averaging a single carrier over its Weyl unitaries gives the completely depolari
 Let $`\mathcal R^\dagger`$ be the Hilbert–Schmidt adjoint of the stipulated joint decoder and define its reference–data–flag success effect
 
 ```math
-A=(\operatorname{id}_R\otimes\mathcal R^\dagger)(\Phi_K).
+A=(\mathrm{id}_R\otimes\mathcal R^\dagger)(\Phi_K).
 ```
 
 Complete positivity and unitality of the adjoint imply $`0\le A\le I`$. Trace preservation of $`\mathcal R`$ gives a stronger, decoder-independent identity:
 
 ```math
 \begin{aligned}
-\operatorname{Tr}A
+\mathrm{Tr}A
 &=\langle\Phi_K| I_R\otimes\mathcal R(I)|\Phi_K\rangle\\
-&=\operatorname{Tr}\mathcal R(I)/K\\
+&=\mathrm{Tr}\mathcal R(I)/K\\
 &=q^n D/K=Dq^{2t}.
 \end{aligned}
 ```
@@ -33,23 +33,23 @@ The two occurrences of $`I`$ inside $`\mathcal R`$ denote the identity on its in
 ```math
 F_e=\frac1{Nq^{2t}}\sum_{|E|=t}
 \sum_{P\text{ on }E}
-\operatorname{Tr}\left[A\left(|\psi_P\rangle\langle\psi_P|\otimes\sigma_E\right)\right],
+\mathrm{Tr}\left[A\left(|\psi_P\rangle\langle\psi_P|\otimes\sigma_E\right)\right],
 ```
 
 using the vectors defined in [Singleton geometry](singleton_geometry.md#error-vector-geometry). Each summand before the weight $`(Nq^{2t})^{-1}`$ lies between zero and one. No success effect associated with a physical decoder can spend more than the trace budget in this identity. We will use a relaxation which imposes only positivity, the upper bound by identity and this trace, so the resulting bound necessarily applies to every CPTP decoder.
 
 ## Separate high- and low-weight errors
 
-Fix an integer $`1\le j\le t`$. Conditional on the erased set, the Weyl labels are independently uniform at each of its sites. Their weight (number of nonidentity factors) therefore has law $`\operatorname{Bin}(t,1-q^{-2})`$. The contribution from all errors of weight less than $`j`$ is at most
+Fix an integer $`1\le j\le t`$. Conditional on the erased set, the Weyl labels are independently uniform at each of its sites. Their weight (number of nonidentity factors) therefore has law $`\mathrm{Bin}(t,1-q^{-2})`$. The contribution from all errors of weight less than $`j`$ is at most
 
 ```math
-p_j=\Pr\!\left[\operatorname{Bin}(t,1-q^{-2})\lt j\right].
+p_j=\Pr\!\left[\mathrm{Bin}(t,1-q^{-2})\lt j\right].
 ```
 
 It remains to bound the contribution of the retained errors. A label $`P`$ of weight $`w\in\{j,\ldots,t\}`$ may arise from several events. Combine all its flag operators **before** testing Choi overlaps:
 
 ```math
-T_P=\sum_{E\supseteq\operatorname{supp}(P)}\sigma_E.
+T_P=\sum_{E\supseteq\mathrm{supp}(P)}\sigma_E.
 ```
 
 Every summand has trace one and is bounded by identity, and there are exactly $`\binom{n-w}{t-w}`$ summands. In particular
@@ -62,14 +62,14 @@ m_j=\binom{n-j}{t-j}.
 Define the retained-error operator as a sum over **distinct** Pauli labels of weights between $`j`$ and $`t`$:
 
 ```math
-W_j=\sum_{P:\ j\le|\operatorname{supp}(P)|\le t}
+W_j=\sum_{P:\ j\le|\mathrm{supp}(P)|\le t}
 |\psi_P\rangle\langle\psi_P|\otimes T_P.
 ```
 
 Then
 
 ```math
-F_e\le p_j+\frac{\operatorname{Tr}(AW_j)}{Nq^{2t}}.
+F_e\le p_j+\frac{\mathrm{Tr}(AW_j)}{Nq^{2t}}.
 ```
 
 Grouping by label is essential. Even with orthogonal error vectors for distinct labels, a low-weight label can occur for many different erased sets. The multiplicity term prevents those repetitions from being miscounted as distinguishable events.
@@ -97,7 +97,7 @@ Suppose $`2t\lt n\lt 3t`$. Distinct error vectors can overlap if their combined 
 ```math
 \|H\|_2^2=\sum_{P\ne Q}
 |\langle\psi_P|\psi_Q\rangle|^2
-\operatorname{Tr}(T_PT_Q).
+\mathrm{Tr}(T_PT_Q).
 ```
 
 Expand each $`T_P,T_Q`$ into flag states from their respective events. Within one event, distinct labels are orthogonal. More generally, for a pair of events $`E,F`$ with $`|E\cup F|\le n-t`$, every distinct pair contributes zero. For the remaining pairs the [all-error overlap bound](singleton_geometry.md#error-vector-geometry) gives
@@ -108,7 +108,7 @@ Expand each $`T_P,T_Q`$ into flag states from their respective events. Within on
 \le q^{2(3t-n)}.
 ```
 
-Since $`\operatorname{Tr}(\sigma_E\sigma_F)\le1`$, counting ordered distinct event pairs gives
+Since $`\mathrm{Tr}(\sigma_E\sigma_F)\le1`$, counting ordered distinct event pairs gives
 
 ```math
 \|H\|_2^2\le N(N-1)q^{2(3t-n)}.
@@ -119,8 +119,8 @@ For a Hermitian matrix $`Y`$, use $`Y_+`$ for its positive part (replace negativ
 ```math
 \begin{aligned}
 \|C\|_2^2
-&=\operatorname{Tr}[C(G-m_jI)]\\
-&\le\operatorname{Tr}(CH)\\
+&=\mathrm{Tr}[C(G-m_jI)]\\
+&\le\mathrm{Tr}(CH)\\
 &\le\|C\|_2\|H\|_2.
 \end{aligned}
 ```
@@ -131,13 +131,13 @@ Consequently $`\|C\|_2\le\|H\|_2`$ (also true if $`C=0`$). The positive eigenval
 \|(W_j-m_j I)_+\|_2\le\|H\|_2.
 ```
 
-Since $`0\le A\le I`$, we also have $`\|A\|_2\le\sqrt{\operatorname{Tr}A}`$. Decomposing $`W_j`$ at the threshold $`m_j`$, applying Cauchy–Schwarz and using the trace budget gives
+Since $`0\le A\le I`$, we also have $`\|A\|_2\le\sqrt{\mathrm{Tr}A}`$. Decomposing $`W_j`$ at the threshold $`m_j`$, applying Cauchy–Schwarz and using the trace budget gives
 
 ```math
 \begin{aligned}
-\operatorname{Tr}(AW_j)
-&\le m_j\operatorname{Tr} A
-+\sqrt{\operatorname{Tr}A}\,\|(W_j-m_j I)_+\|_2\\
+\mathrm{Tr}(AW_j)
+&\le m_j\mathrm{Tr} A
++\sqrt{\mathrm{Tr}A}\,\|(W_j-m_j I)_+\|_2\\
 &\le m_jDq^{2t}
 +\sqrt{Dq^{2t}N(N-1)}\,q^{3t-n}.
 \end{aligned}

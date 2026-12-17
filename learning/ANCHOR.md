@@ -37,7 +37,7 @@ The anchor's channel tools now lead to the resource constraint. Suppose $`\mathc
 A=(\mathrm{id}_{R}\otimes\mathcal R^\dagger)
  (|\Phi_K\rangle\langle\Phi_K|),
 \qquad 0\le A\le I,
-\qquad \operatorname{Tr}A=Dq^{2t}.
+\qquad \mathrm{Tr}A=Dq^{2t}.
 ```
 
 Complete positivity and unitality of the adjoint give the effect inequalities. To see why the trace is fixed, evaluate the pulled-back effect against the identity on reference, data and metadata. On the decoder side of the maximally entangled target, the reduced state is the logical identity divided by its dimension. Thus the trace of the effect is the trace of the decoder's image of its input identity, divided by the logical dimension. Trace preservation makes that ratio $`Dq^n/K=Dq^{2t}`$. This trace is a budget for how many orthogonal error directions one decoder can correct, even when it processes arbitrary nonorthogonal quantum metadata jointly with the payload.

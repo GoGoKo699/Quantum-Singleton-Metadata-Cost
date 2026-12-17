@@ -15,7 +15,7 @@ The logical input has dimension $`K`$. An isometry $`V:\mathbb C^K\to (\mathbb C
 The environment chooses a uniform $`t`$-subset $`E\subseteq[n]`$ and replaces its carriers:
 
 ```math
-\mathcal N_E(\tau)=\frac{I_E}{q^t}\otimes\operatorname{Tr}_E\tau.
+\mathcal N_E(\tau)=\frac{I_E}{q^t}\otimes\mathrm{Tr}_E\tau.
 ```
 
 The tensor factors are restored to their original labelled slots. There is no additional detectable erasure state. This replacement is a uniform mixture of the $`q^{2t}`$ generalized Pauli errors supported in $`E`$ (including identities at some sites), not a promise that every replaced site happened to acquire a nonidentity error.
@@ -32,9 +32,9 @@ Let $`|\Phi_K\rangle`$ denote a normalized maximally entangled state between the
 
 ```math
 F_e=\frac1N\sum_{|E|=t}
-\operatorname{Tr}\!\left[\Phi_K
-(\operatorname{id}_R\otimes\mathcal R)
-\left((\operatorname{id}_R\otimes\mathcal N_E\mathcal V)(\Phi_K)
+\mathrm{Tr}\!\left[\Phi_K
+(\mathrm{id}_R\otimes\mathcal R)
+\left((\mathrm{id}_R\otimes\mathcal N_E\mathcal V)(\Phi_K)
 \otimes\sigma_E\right)\right].
 ```
 
@@ -47,7 +47,7 @@ The cost is $`D`$, the dimension sent by the monitor, or $`\log_2 D`$. A physica
 Let $`F_e^*(V,D)`$ denote the supremum of the uniform score over the monitor and receiver for fixed encoder $`V`$. Define
 
 ```math
-p_j=\Pr\!\left[\operatorname{Bin}(t,1-q^{-2})\lt j\right],\qquad
+p_j=\Pr\!\left[\mathrm{Bin}(t,1-q^{-2})\lt j\right],\qquad
 m_j=\binom{n-j}{t-j},
 ```
 
