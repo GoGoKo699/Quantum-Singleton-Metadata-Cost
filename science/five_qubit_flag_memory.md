@@ -45,8 +45,8 @@ The Pauli mixture makes syndrome sectors orthogonal and incoherent. Measuring sy
 Consider any CPTP recovery $`\mathcal R_v:LF\to L_{\rm out}`$. Define the flag operator $`M_{v,j}`$ by the linear functional
 
 ```math
-\operatorname{Tr}(M_{v,j}\rho)
-=\langle\Phi|(\operatorname{id}_R\otimes\mathcal R_v)
+\mathrm{Tr}(M_{v,j}\rho)
+=\langle\Phi|(\mathrm{id}_R\otimes\mathcal R_v)
 (\Phi_j\otimes\rho)|\Phi\rangle.
 ```
 
@@ -54,10 +54,10 @@ It is nonnegative on positive flag operators, so $`M_{v,j}\succeq0`$. Summing ov
 
 ```math
 \begin{aligned}
-\sum_j\operatorname{Tr}(M_{v,j}\rho)
+\sum_j\mathrm{Tr}(M_{v,j}\rho)
 &=\langle\Phi|I_R\otimes\mathcal R_v(I_L\otimes\rho)|\Phi\rangle\\
-&=\frac12\operatorname{Tr}\mathcal R_v(I_L\otimes\rho)
-=\operatorname{Tr}\rho.
+&=\frac12\mathrm{Tr}\mathcal R_v(I_L\otimes\rho)
+=\mathrm{Tr}\rho.
 \end{aligned}
 ```
 
@@ -65,10 +65,10 @@ Trace preservation on every trial implies $`\sum_jM_{v,j}=I_F`$. Conversely meas
 
 ```math
 t_v=\max_{\substack{M_j\succeq0\\\sum_jM_j=I}}
-\sum_{j=0}^3\operatorname{Tr}(M_jA_{v,j}).
+\sum_{j=0}^3\mathrm{Tr}(M_jA_{v,j}).
 ```
 
-The dual minimizes $`\operatorname{Tr}Y`$ subject to $`Y\succeq A_{v,j}`$ for every class. These are the usual optimal-measurement primal and dual programs (Watrous, Section 3.1). Write $`\rho_e=(I+r_e\cdot\sigma)/2`$ with $`\|r_e\|\le1`$, and define
+The dual minimizes $`\mathrm{Tr}Y`$ subject to $`Y\succeq A_{v,j}`$ for every class. These are the usual optimal-measurement primal and dual programs (Watrous, Section 3.1). Write $`\rho_e=(I+r_e\cdot\sigma)/2`$ with $`\|r_e\|\le1`$, and define
 
 ```math
 n_j=|G_{v,j}|,\qquad
@@ -86,7 +86,7 @@ Primal and dual attain the same optimum by strict feasibility. No projective-mea
 
 ## Exact early optimum
 
-An immediate measurement yields a classical channel $`p(z|e)=\operatorname{Tr}(E_z\rho_e)`$. Given outcome and subsequent syndrome, choose the largest posterior-weight class; the same Bell-functional argument without a quantum flag proves that randomization cannot improve the score. Each immediate outcome therefore determines a policy of one correction per vertex type. There are at most $`4^5`$ policies. Outcomes sharing a policy can be merged, so unlimited classical storage does not enlarge the decision set. The three copies of each partition may use the same maximizing class after relabeling.
+An immediate measurement yields a classical channel $`p(z|e)=\mathrm{Tr}(E_z\rho_e)`$. Given outcome and subsequent syndrome, choose the largest posterior-weight class; the same Bell-functional argument without a quantum flag proves that randomization cannot improve the score. Each immediate outcome therefore determines a policy of one correction per vertex type. There are at most $`4^5`$ policies. Outcomes sharing a policy can be merged, so unlimited classical storage does not enlarge the decision set. The three copies of each partition may use the same maximizing class after relabeling.
 
 The score is a linear reward in this prepare-and-immediately-measure channel. By the Frenkel–Weiner information storage theorem, the maximum linear reward with an unassisted dimension-two quantum message and a single measurement equals that with a classical two-state message. This applies before syndrome arrival, not to a later-measurement setting. An attaining classical bit is implementable via orthogonal flags.
 
@@ -168,7 +168,7 @@ Two matching classes alone give at most 4, while the star alone already attains 
 For used edges choose $`d_e>0`$ and dual numbers $`y_i`$ satisfying
 
 ```math
-\operatorname{diag}(y)-C\operatorname{diag}(1/d)C^T\succeq0.
+\mathrm{diag}(y)-C\mathrm{diag}(1/d)C^T\succeq0.
 ```
 
 Choose unit directions $`u_i`$ of the rows of $`Cr`$. Then
