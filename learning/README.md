@@ -26,3 +26,5 @@ The finite-dimensional correction term comes from the chance that a uniformly ra
 - [Optimal rates](../science/optimal_rate.md) and [CSS construction](../science/css_construction.md): see the representative-pattern protocol, rate limits and an explicit family of data encoders.
 - [Five-qubit example](../science/five_qubit_flag_memory.md) and [decagon theorem](../science/decagon_optimum.md) show how the arrival time of a syndrome changes the best use of one flag qubit.
 - [Science index](../science/README.md): enter the full scientific account.
+
+For M30 continue to the [weak measurement experiment](../science/noisy_pair.md). Distinguish an early outcome from a report of the storage noise. Check how the two differently weighted residuals contribute to the score.

@@ -51,6 +51,10 @@ If the stored qubit's Bloch vector shrinks by a factor $`\lambda`$ without a noi
 
 Only the flag crosses this delay. The fixed-code comparison builds on the shared timing result with [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression) and [Quantum-Delayed-Syndrome-Decoder](https://github.com/GoGoKo699/Quantum-Delayed-Syndrome-Decoder). The large-alphabet rate law above concerns a separate regime.
 
+### Keeping a classical record alongside the qubit
+
+[Quantum-Flag-Memory-Capacity](https://github.com/GoGoKo699/Quantum-Flag-Memory-Capacity) supplies the early measurement and residual storage method for this [finite comparison](science/noisy_pair.md). At the crossing, no early instrument improves the decagon. Even after optimizing all ten states and all four decisions, the [two weak effects](science/weak_bounds.md) give a strict loss for positive strengths through 0.001 and for strengths from 0.996 up to but excluding 1. An unrestricted advantage remains open. The logical fidelity lies between 0.5125 and 0.522792.
+
 ## Read the science
 
 Start with the [model and claims](science/model.md), then follow [Singleton geometry](science/singleton_geometry.md), the [metadata converse](science/metadata_converse.md), and the [sharp rate law](science/optimal_rate.md). A [Reed–Solomon CSS construction and decoder](science/css_construction.md) supplies explicit attaining families.
