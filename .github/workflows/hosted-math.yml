@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '792703d69afb0b419f54e17ff8b240e82f35caab'
+      CAPTURE_REVISION: '51299532be5b8c28f5b842fbf8cf83f3aebb8d4a'
       PROOF_PAGE: 'science/decagon_optimum.md'
     steps:
       - name: Check out validation helper source
