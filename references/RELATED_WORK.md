@@ -60,6 +60,14 @@ Other nearby repository accounts include [Quantum Erasure Recovery Compiler](htt
 
 The comparison is targeted to these closely related models, not an exhaustive priority survey. In particular, the present theorem does not resolve the metadata rate of approximate near-Singleton codes, entanglement-assisted flags, variable-length communication or physical leakage records.
 
+## One qubit at the five-qubit boundary
+
+The [perfect five-qubit code](https://arxiv.org/abs/quant-ph/9602019) [LaflammeEtAl1996] supplies the data encoder. The [single-measurement equivalence](https://arxiv.org/abs/1304.5723) [FrenkelWeiner2015] gives the classical-bit reduction for immediate readout. [State discrimination with post-measurement information](https://arxiv.org/abs/quant-ph/0608014) [BallesterEtAl2006] studies decisions with later classical information. [Noise-resilient quantum random access codes](https://arxiv.org/abs/2411.07924) [KarthikEtAl2024] study retrieval of requested bits through noise. In the present task the monitor knows a hidden pair, the syndrome selects a partition of those pairs and every logical Bell overlap contributes to the objective.
+
+The [shared finite-code account](https://github.com/GoGoKo699/Quantum-Singleton-Metadata-Cost/blob/c4f4a2ba2931e94d8e48660487442af7333297b5/science/five_qubit_flag_memory.md) with [Erasure Flag Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression/blob/ce6ab9f2d6e57967d8e6175a6cd6e7d3abad3417/science/five-qubit-flag-memory.md) and [Delayed Syndrome Decoder](https://github.com/GoGoKo699/Quantum-Delayed-Syndrome-Decoder/blob/f254e818c9854621c7e3d420990bdd22d349e53a/science/five-qubit-flag-memory.md) provides the Bell reduction, the decagon receiver, the binary optimization and the incidence identities. The [direct noise comparison](https://github.com/GoGoKo699/Quantum-Off-the-Wall/blob/fcc1dec3ff8c739f31b475b91b28b656138ff966/science/delayed-flag.md) derives the threshold for binary decisions and bounds unrestricted direct storage at retention 11/12. It also studies an early instrument with the prescribed decagon.
+
+The [decagon theorem](../science/decagon_optimum.md) controls changes of the diagonal weights when one matching changes. A conditional variance estimate then proves optimality and rigidity over arbitrary message states and all joint recoveries. Its direct storage threshold assumes no input-dependent classical record across the delay.
+
 ## Educational background
 
 **John Watrous, *The Theory of Quantum Information* (2018)** [Watrous2018]. [Publisher](https://doi.org/10.1017/9781316848142), [author's book materials](https://cs.uwaterloo.ca/~watrous/TQI/). The channel adjoint, Choi representation, fidelity and entropy analysis used here are standard tools. See the [learning bridge](../learning/ANCHOR.md) for their connection to this project.

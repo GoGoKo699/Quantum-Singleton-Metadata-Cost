@@ -32,20 +32,24 @@ For fixed $`t/n\to\alpha\in(0,1/2)`$, $`q\ge n`$ and metadata dimension $`D=2^{R
 
 The exact compatibility observation follows from the earlier [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression) graph theorem and the Singleton bound. The advance here is the quantitative all-encoder converse for imperfect recovery, including nonorthogonal quantum flags. It uses the maximally mixed code-projector marginals of quantum MDS codes and the finite trace budget of any recovery channel. When n < 3t, nonorthogonal error vectors require a separate overlap estimate.
 
-## Finite-qubit sister result: storage timing matters
+## When a single flag qubit helps
 
-At the exact Singleton boundary, the five-qubit $`[[5,1,3]]`$ code with a uniformly random pair of maximally mixed replacements provides a complementary finite example. The monitor knows only the pair and sends one unassisted qubit before either the corrupted data or its syndrome arrives. All 160 equally likely pair–Pauli cases count.
+In the perfect $`[[5,1,3]]`$ code, a monitor knows which two sites were replaced by maximally mixed qubits. It sends one qubit before the damaged block or syndrome arrives. The receiver scores every one of the 160 equally likely pair–Pauli cases.
 
-| Receiver's use of the one-qubit flag | All-trial optimal logical entanglement fidelity |
+| Use of the message | Optimal logical entanglement fidelity |
 |---|---|
-| Measure before the syndrome; unlimited classical storage | $`41/80=0.5125`$ (exact) |
-| Retain until syndrome; optimize all ten states and binary syndrome-conditioned decisions | $`(47+9\sqrt{5})/128\approx 0.524411`$ (exact) |
-| Retain until syndrome; the specified ten equatorial states and arbitrary joint recovery | Same value (exact) |
-| Retain until syndrome; arbitrary ten states and arbitrary joint recovery | Between $`(47+9\sqrt{5})/128`$ and $`0.52795`$ (proved); equality at the lower endpoint remains open. |
+| Measure immediately and keep an unlimited classical record | $`41/80=0.5125`$ |
+| Keep the qubit until the syndrome and allow any ten states and any joint recovery | $`(47+9\sqrt5)/128\approx0.524411`$ |
 
-The winning equatorial encoding is the decagon permutation in the [shared proof](science/five_qubit_flag_memory.md). For those fixed flags, each nonzero syndrome needs exactly two nonzero grouped logical-class POVM effects; the zero syndrome needs only one. The binary global optimum is proved by finite exact certificates covering all choices. A multistart numerical search jointly optimizing all ten states with unrestricted syndrome POVMs found no improvement, but cannot certify the full global optimum. Arbitrary joint recovery reduces exactly to syndrome-conditioned flag discrimination; binary decisions need not be optimal for every other encoding.
+**A regular decagon is optimal.** Assign the ten possible pairs to [ten equatorial directions](science/five_qubit_flag_memory.md#exact-decagon-encoding-including-arbitrary-joint-recovery). For each nonzero syndrome, the receiver measures the flag along one of five axes to choose a logical correction. The zero syndrome needs no flag measurement. The [optimality proof](science/decagon_optimum.md) shows why this geometry is forced even though some other encodings require three or four decisions at a syndrome.
 
-This is a fixed-alphabet timing separation, **not** a change to the large-alphabet exponent or to the exact-recovery dimension cost above. It joins the earlier [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression) and [Quantum-Delayed-Syndrome-Decoder](https://github.com/GoGoKo699/Quantum-Delayed-Syndrome-Decoder) results with the Singleton converse.
+If the stored qubit's Bloch vector shrinks by a factor $`\lambda`$ without a noise report, direct storage beats immediate readout exactly when
+
+```math
+\lambda\gt\frac{36}{5(1+3\sqrt5)}\approx0.934070.
+```
+
+Only the flag crosses this delay. The fixed-code comparison builds on the shared timing result with [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression) and [Quantum-Delayed-Syndrome-Decoder](https://github.com/GoGoKo699/Quantum-Delayed-Syndrome-Decoder). The large-alphabet rate law above concerns a separate regime.
 
 ## Read the science
 
@@ -56,6 +60,7 @@ Start with the [model and claims](science/model.md), then follow [Singleton geom
 | Scientific story and reading routes | [Science index](science/README.md) |
 | Resource implications and boundaries | [Interpretation](science/interpretation.md) |
 | Established ingredients and nearby work | [Related work](references/RELATED_WORK.md), [bibliography](references/references.bib) |
+| Exact one-qubit optimum and noise threshold | [Five-qubit model](science/five_qubit_flag_memory.md) and [decagon theorem](science/decagon_optimum.md) |
 | Finite-field examples and checks | [Verification](verification/README.md) |
 
 ## Learn and reproduce
@@ -68,7 +73,7 @@ From the repository root:
 python3 verification/run_all.py
 ```
 
-The standard-library suite checks finite Reed–Solomon CSS instances with both orthogonal and nonorthogonal cross-pattern Choi error vectors, the exact five-qubit flag results and binary optimality certificates, rational fidelity counts, and navigation. The general theorem is established by the analytical proof; the calculations do not numerically certify every encoder or decoder.
+The standard-library suite checks finite Reed–Solomon CSS instances with both orthogonal and nonorthogonal cross-pattern Choi error vectors, the binary and unrestricted flag certificates, rational fidelity counts and navigation. The analytic proof explains how a finite set of inequalities controls the continuous optimization.
 
 ## Scope
 

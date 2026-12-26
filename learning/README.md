@@ -24,4 +24,5 @@ The finite-dimensional correction term comes from the chance that a uniformly ra
 - [Singleton geometry](../science/singleton_geometry.md): see why exact saturation constrains the physical marginal states.
 - [Metadata converse](../science/metadata_converse.md): see how Weyl-error overlaps and the decoder trace budget constrain quantum and classical metadata alike.
 - [Optimal rates](../science/optimal_rate.md) and [CSS construction](../science/css_construction.md): see the representative-pattern protocol, rate limits and an explicit family of data encoders.
+- [Five-qubit example](../science/five_qubit_flag_memory.md) and [decagon theorem](../science/decagon_optimum.md) show how the arrival time of a syndrome changes the best use of one flag qubit.
 - [Science index](../science/README.md): enter the full scientific account.

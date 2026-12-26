@@ -1,6 +1,6 @@
 # One qubit of delayed erasure metadata for the five-qubit code
 
-Shared scientific result of [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression), [Quantum-Delayed-Syndrome-Decoder](https://github.com/GoGoKo699/Quantum-Delayed-Syndrome-Decoder), and [Quantum-Singleton-Metadata-Cost](https://github.com/GoGoKo699/Quantum-Singleton-Metadata-Cost).
+The original timing comparison is shared by [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression), [Quantum-Delayed-Syndrome-Decoder](https://github.com/GoGoKo699/Quantum-Delayed-Syndrome-Decoder), and [Quantum-Singleton-Metadata-Cost](https://github.com/GoGoKo699/Quantum-Singleton-Metadata-Cost).
 
 ## Model and results
 
@@ -11,7 +11,9 @@ Use the perfect $`[[5,1,3]]`$ code. Independently of the encoded logical state, 
 | Early, any flag states and immediate POVM | $`41/80=0.5125`$ | Exact |
 | Retained, at most two effective outcomes per syndrome; any flag states | $`(47+9\sqrt5)/128\approx0.52441103`$ | Exact |
 | Retained, arbitrary joint recovery; prescribed decagon flags | $`(47+9\sqrt5)/128`$ | Exact |
-| Retained, arbitrary recovery and any flags | $`0.52441103\ldots\le F^{\rm opt}_{\rm e}<0.528`$ | Proven bracket |
+| Retained, arbitrary recovery and any flags | $`(47+9\sqrt5)/128`$ | [Exact](decagon_optimum.md) |
+
+The [decagon theorem](decagon_optimum.md) proves the last row and identifies the exact direct storage threshold under isotropic noise. This page gives the reduction, the attaining receiver, the binary certificate and examples that explain why binary optimality alone cannot settle the last row.
 
 ## Exact 160-case K5 reduction
 
@@ -207,7 +209,7 @@ Its eigenvalues are zero twice and $`(5-\sqrt5)/2`$ three times, proving positiv
 The prescribed decagon attains it, proving the exact global binary optimum $`F_{\rm e}^{\rm binary,opt}=(47+9\sqrt5)/128`$. This certificate optimizes all ten flag states, not only equatorial encodings, for the binary model.
 
 
-## Global unrestricted upper bounds
+## Incidence bounds for arbitrary measurements
 
 The following arguments do not assume binary measurements or planar flags. For a fixed encoding, an optimal measurement is attained at an extreme POVM. A nontrivial extreme qubit POVM has only rank-one nonzero effects: a full-rank effect together with any other nonzero effect would permit a nonzero supported Hermitian perturbation transferred between the two, contradicting extremality.
 
@@ -258,7 +260,7 @@ The constant score is at most 3 in each nontrivial vertex and 4 for a trivial st
 
 Consequently $`F^{\rm opt}_{\rm e}\le(10+3\cdot25)/160=17/32`$.
 
-### Sharper bound using the exact binary optimum
+### An intermediate bound from binary rounding
 
 Write $`G_b=(-15+15\sqrt5)/4`$ for the globally optimized binary excess. Define $`\delta_v=(s_v-1/2)_+`$ and $`\epsilon=\sum_v\delta_v`$. In a row with $`s_v\le1/2`$ the POVM is implementable as a mixture of binary POVMs: with weight $`2\|y_{v,j}\|`$ choose the projective measurement of matching $`j`$ against the star with appropriate orientation, and with remaining weight choose only the star. If $`s_v>1/2`$, scale all matching vectors in that row by $`1/(2s_v)`$ to obtain this form. The total removed norm of matching vectors is $`\epsilon`$. Each row of $`D`$ has six nonzero entries of magnitude one. The norm-sum term in $`G`$ changes by at most $`6\epsilon`$ and the negative contribution $`-2\sum s_v`$ improves by $`2\epsilon`$. The rounded strategy is bounded by $`G_b`$ because it is a mixture of binary decisions at each vertex, even after optimizing the common flags. Hence
 
@@ -313,7 +315,7 @@ F_{\rm e}^{\rm unrestricted,opt}\le
 The simpler rational certificate in `certify_binary_flag_optimum.py` independently verifies the conservative cap $`0.52795`$ using the same row-mean/deviation spectral identities. The analytic refinement above gives the slightly tighter displayed number.
 
 
-## Why binary recovery does not settle the unrestricted optimization
+## When a fixed encoding needs more than two outcomes
 
 An exact four-outcome example for a different ten-state encoding shows why the fixed-state result is not a universal binary theorem. Choose one vertex partition. Encode three star labels at the north pole and one at the south pole, giving aggregate $`2z`$. Encode both labels in each matching identically with Bloch vector $`(-z+\sqrt3 e_j)/2`$, where $`e_j`$ are equatorial trine unit vectors. The three matching aggregates are $`-z+\sqrt3e_j`$. Here $`z`$ denotes the north-pole unit vector.
 
@@ -332,20 +334,19 @@ The four directions have unit norm, their trace weights sum to 2, and their weig
 A three-outcome example uses two opposite equatorial directions for two matching aggregates and sets the third aggregate to zero using antipodal flags. The same dual score is attained with the star trace $`22/25`$ and two matching traces $`14/25`$ each. The third matching has positive dual slack. These are single-syndrome improvements, not claims of a better all-trial encoding; they show why arbitrary optimal POVMs cannot simply be assumed binary.
 
 
-## Joint numerical search and remaining question
+## Numerical cross-check and exact conclusion
 
 The numerical verifier `verify_joint_flag_optimization.py` searches jointly over ten arbitrary pure-state Bloch vectors. It solves the inner unrestricted discrimination problem via the dual geometric inequalities and active-set enumeration, checking primal feasibility and agreement with the dual objective at numerical tolerance. It then applies multistart continuous optimization using the state-direction derivatives. It neither confines flags to an equator nor assumes binary measurements.
 
-The run in [joint_flag_optimization_report.json](../verification/joint_flag_optimization_report.json) used seed 730127 and 1000 random starts. The best random value was 0.5244110296679538, agreeing numerically with the prescribed decagon; the best value including the latter was 0.5244110296679539. All final support counts in this run were one or two outcomes per nonzero-syndrome type. An independent screening calculation with 300 random starts alternating weighted-ball dual flag measurements and pure-state best responses also reached the decagon. Neither is an exhaustive search of the continuous parameter space; neither excludes a better solution using three or four outcomes.
+The [archived run](../verification/joint_flag_optimization_report.json) used seed 730127 and 1,000 random starts. Its best random value was 0.5244110296679538. The archived bound of 17/32 records the coarse comparison available for that run. The search alone could miss a better strategy.
 
-The rigorous global bracket is
+The [unrestricted proof](decagon_optimum.md) keeps the squared residual in the binary inequality and controls its variation as one matching changes. This proves
 
 ```math
-0.5244110296679539\ldots=\frac{47+9\sqrt5}{128}
-\le F_{\rm e}^{\rm unrestricted,opt}\le0.527912237894\ldots.
+F_{\rm e}^{\rm unrestricted,opt}=\frac{47+9\sqrt5}{128}.
 ```
 
-The largest possible additional gain over the verified decagon is at most approximately 0.003502 in all-trial fidelity. **Open:** determine whether arbitrary optimized joint recovery exactly equals the binary optimum or exhibit an encoding that beats it. The decagon resolves the comparison with all early strategies regardless of this remaining question.
+The same proof gives the direct storage threshold and shows that every optimal assignment of the ten messages agrees with the decagon up to site relabeling and a common orthogonal change of Bloch frame.
 
 ## Reproduction and references
 
@@ -355,10 +356,13 @@ Run the scientific verifiers from the repository root with Python 3:
 python verification/verify_singleton_sister.py
 python verification/certify_binary_flag_optimum.py
 python verification/verify_global_flag_bound.py
-python verification/verify_joint_flag_optimization.py --starts 1000 --seed 730127 --json /tmp/joint_flag_optimization_report.json
+python verification/certify_decagon_optimum.py
+python verification/verify_joint_flag_optimization.py \
+  --starts 1000 --seed 730127 \
+  --json /tmp/joint_flag_optimization_report.json
 ```
 
-The [enumeration](../verification/verify_singleton_sister.py), [binary certificate](../verification/certify_binary_flag_optimum.py) and [matrix check](../verification/verify_global_flag_bound.py) use standard-library rational and quadratic-field arithmetic. The code is fixed: this does not establish the same finite optimum for arbitrary Singleton-saturating encoders or change the asymptotic metadata rate law. The numerical search requires NumPy and SciPy and is deliberately separate from the proof.
+The [enumeration](../verification/verify_singleton_sister.py), [binary certificate](../verification/certify_binary_flag_optimum.py), [matrix check](../verification/verify_global_flag_bound.py) and [unrestricted certificate](../verification/certify_decagon_optimum.py) use standard-library rational and quadratic-field arithmetic. The finite optimum applies to this fixed data code. The large-alphabet rate law has its own assumptions. The numerical search requires NumPy and SciPy and is deliberately separate from the proof.
 
 - Péter E. Frenkel and Mihály Weiner, [Classical information storage in an n-level quantum system](https://arxiv.org/abs/1304.5723), Communications in Mathematical Physics, 340, 563–574 (2015). Used for immediate-measurement linear-reward equivalence, not for delayed measurement settings.
 - John Watrous, [The Theory of Quantum Information](https://johnwatrous.com/wp-content/uploads/TQI.pdf), Cambridge University Press (2018), Section 3.1, optimal state discrimination and semidefinite programs.

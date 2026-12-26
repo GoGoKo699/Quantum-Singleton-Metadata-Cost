@@ -171,7 +171,7 @@ assert (F(4325,1000)+2)**2>=40
 assert (F(4325,1000)+1)**2>=20
 assert 5<F(22361,10000)**2  # sqrt5<2.2361 -> B5 <4.636
 assert F(70+3*F(4824,1000),160)==F(52795,100000)
-print("arbitrary POVM global upper 0.52795 (using independent spectral lemma); lower remains golden")
+print("Intermediate binary-rounding bound 0.52795 verified. See certify_decagon_optimum.py for equality.")
 
 # Verify spectral identities behind the arbitrary upper bound, all exact.
 # For D of size 15x10, write D_(v,j) = A_v + Delta_(v,j), where A_v
