@@ -33,3 +33,5 @@
 ## Sister repositories
 - [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression)
 - [Quantum-Delayed-Syndrome-Decoder](https://github.com/GoGoKo699/Quantum-Delayed-Syndrome-Decoder)
+
+- [Quantum-Flag-Memory-Capacity](https://github.com/GoGoKo699/Quantum-Flag-Memory-Capacity) contributes the instrument model for a [noisy residual](science/noisy_pair.md). The crossing is sharp for direct storage. A hybrid advantage there remains open.

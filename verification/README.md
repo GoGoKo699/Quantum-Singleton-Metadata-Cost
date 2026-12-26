@@ -31,3 +31,15 @@ python3 verification/verify_joint_flag_optimization.py --starts 100 --seed 73012
 ```
 
 The search reports the best fidelity found and the numbers of nonzero effective effects. The [archived 1,000-start result](joint_flag_optimization_report.json) retains its original coarse upper bound for reproducibility. The exact optimum follows from the proof and the unrestricted certificate.
+
+## A classical record and a noisy residual
+
+The standard suite runs [certify_weak_bounds.py](certify_weak_bounds.py) for the 120 bit assignments attaining the immediate optimum, all policy pairs, the golden completion condition and the rational constants in the [weak endpoint bounds](../science/weak_bounds.md). It uses the matrix certificates checked by the direct suite.
+
+For the [numerical table](../science/noisy_pair.md#first-test-with-ten-free-messages) install NumPy and run the following from the repository root.
+
+```sh
+python3 verification/weak_search.py --grid 40 --starts 512 --steps 72 --seed 730127
+```
+
+The search regenerates all Pauli cases. Each update checks primal and dual feasibility and objective agreement to absolute tolerance 2e−7, including a control with a four-outcome advantage on one row. Stored and immediate reference strategies are checked separately. The inner checks do not certify the outer message optimization or any interval between grid points.

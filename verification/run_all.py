@@ -15,7 +15,7 @@ def main():
         raise AssertionError("Finite-field output differs from reference")
     print(output, end='')
     for name in ('verify_singleton_sister.py', 'certify_binary_flag_optimum.py', 'verify_global_flag_bound.py',
-                 'certify_decagon_optimum.py'):
+                 'certify_decagon_optimum.py', 'certify_weak_bounds.py'):
         subprocess.run([sys.executable, str(ROOT/'verification'/name)], check=True)
     pages = sorted(ROOT.rglob('*.md')) + [ROOT/'llms.txt']
     count = 0
