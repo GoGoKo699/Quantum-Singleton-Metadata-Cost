@@ -357,7 +357,9 @@ python verification/verify_singleton_sister.py
 python verification/certify_binary_flag_optimum.py
 python verification/verify_global_flag_bound.py
 python verification/certify_decagon_optimum.py
-python verification/verify_joint_flag_optimization.py --starts 1000 --seed 730127 --json /tmp/joint_flag_optimization_report.json
+python verification/verify_joint_flag_optimization.py \
+  --starts 1000 --seed 730127 \
+  --json /tmp/joint_flag_optimization_report.json
 ```
 
 The [enumeration](../verification/verify_singleton_sister.py), [binary certificate](../verification/certify_binary_flag_optimum.py), [matrix check](../verification/verify_global_flag_bound.py) and [unrestricted certificate](../verification/certify_decagon_optimum.py) use standard-library rational and quadratic-field arithmetic. The finite optimum applies to this fixed data code. The large-alphabet rate law has its own assumptions. The numerical search requires NumPy and SciPy and is deliberately separate from the proof.
